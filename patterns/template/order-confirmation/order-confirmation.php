@@ -64,6 +64,11 @@
 	</div>
 	<!-- /wp:unitone/responsive-grid -->
 
+	<!-- wp:woocommerce/order-confirmation-additional-fields-wrapper {"align":"wide"} -->
+		<!-- wp:pattern {"slug":"woocommerce/order-confirmation-additional-fields-heading"} /-->
+		<!-- wp:woocommerce/order-confirmation-additional-fields /-->
+	<!-- /wp:woocommerce/order-confirmation-additional-fields-wrapper -->
+
 	<!-- wp:woocommerce/order-confirmation-additional-information /-->
 </div>
 <!-- /wp:unitone/stack -->
