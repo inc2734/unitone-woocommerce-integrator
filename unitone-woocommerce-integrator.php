@@ -37,7 +37,6 @@ class Bootstrap {
 	 */
 	public function _bootstrap() {
 		require UNITONE_WOOCOMMERCE_INTEGRATOR_PATH . '/inc/i18n.php';
-		require UNITONE_WOOCOMMERCE_INTEGRATOR_PATH . '/inc/updater.php';
 
 		$theme = wp_get_theme( get_template() );
 		if ( 'unitone' !== $theme->template ) {
@@ -55,6 +54,8 @@ class Bootstrap {
 			);
 			return;
 		}
+
+		require UNITONE_WOOCOMMERCE_INTEGRATOR_PATH . '/inc/updater.php';
 
 		$data = get_file_data(
 			__FILE__,
