@@ -12,9 +12,9 @@ add_filter( 'woocommerce_show_page_title', '__return_false' );
 
 add_filter(
 	'render_block_context',
-	static function ( $context, $block, $parent ) {
+	static function ( $context, $block, $parent_block ) {
 		// Query and Product Templates render each item in a synthetic core/null block.
-		if ( 'core/null' === ( $parent->name ?? null ) || ! empty( $parent->context['unitone/woocommerce-query-item'] ) ) {
+		if ( 'core/null' === ( $parent_block->name ?? null ) || ! empty( $parent_block->context['unitone/woocommerce-query-item'] ) ) {
 			$context['unitone/woocommerce-query-item'] = true;
 		}
 		return $context;
