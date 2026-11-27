@@ -3,7 +3,7 @@
 	<div data-unitone-layout="gutters">
 		<div data-unitone-layout="container">
 			<div data-unitone-layout="stack">
-				<!-- wp:post-title {"level":1,"fontSize":"unitone-3xl"} /-->
+				<!-- wp:post-title {"level":1,"fontSize":"unitone-3xl","className":"unitone-woocommerce-archive-title"} /-->
 			</div>
 		</div>
 	</div>

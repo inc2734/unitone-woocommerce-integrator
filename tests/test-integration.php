@@ -89,6 +89,31 @@ class IntegrationTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Keep post titles in Query Loops while supporting saved archive headings.
+	 */
+	public function test_shop_title_replacement_is_limited_to_the_archive_heading() {
+		$this->go_to( get_post_type_archive_link( 'product' ) );
+		$this->assertTrue( is_shop() );
+
+		$block   = parse_blocks( '<!-- wp:post-title {"level":1} /-->' )[0];
+		$heading = '<h1 class="wp-block-post-title">Post title</h1>';
+		$hook    = 'render_block_core/post-title';
+
+		$this->assertSame(
+			'<h1 class="wp-block-post-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>',
+			apply_filters( $hook, $heading, $block, new WP_Block( $block ) )
+		);
+		$post_id = self::factory()->post->create( array( 'post_title' => 'Independent post title' ) );
+		$query   = '<!-- wp:query {"queryId":0,"query":{"postType":"post","inherit":false,"perPage":1}} -->'
+			. '<!-- wp:post-template -->'
+			. '<!-- wp:group --><div class="wp-block-group"><!-- wp:post-title {"level":1} /--></div><!-- /wp:group -->'
+			. '<!-- /wp:post-template --><!-- /wp:query -->';
+		$rendered = do_blocks( $query );
+
+		$this->assertStringContainsString( get_the_title( $post_id ), $rendered );
+	}
+
+	/**
 	 * Storefront template slugs.
 	 *
 	 * @return array

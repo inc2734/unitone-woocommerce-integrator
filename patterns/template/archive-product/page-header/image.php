@@ -18,7 +18,7 @@
 					<div data-unitone-layout="container">
 						<!-- wp:unitone/stack {"textColor":"white","unitone":{"gap":"-2"}} -->
 						<div data-unitone-layout="stack" class="has-white-color has-text-color">
-							<!-- wp:post-title {"level":1,"fontSize":"unitone-3xl"} /-->
+							<!-- wp:post-title {"level":1,"fontSize":"unitone-3xl","className":"unitone-woocommerce-archive-title"} /-->
 						</div>
 						<!-- /wp:unitone/stack -->
 					</div>
