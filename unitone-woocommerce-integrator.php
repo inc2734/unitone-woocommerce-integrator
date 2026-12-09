@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin name: unitone WooCommerce integrator
- * Version: 1.0.2
- * Tested up to: 7.1
+ * Version: 1.0.3
+ * Tested up to: 7.2
  * Requires at least: 7.0
  * Requires PHP: 7.4
  * Requires unitone: 27.0.0
